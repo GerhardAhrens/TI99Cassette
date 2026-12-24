@@ -4,8 +4,34 @@ Konvertiert Listings oder tokenisierte TI-99/4A-BASIC-Programme in WAV-Kassetten
 
 ## Anforderungen
 
-- .NET 11
+- .NET 11, C#
 
+## Beispielsource TI-Basic
+```basic
+100 REM ==============================
+110 REM LED RECHNER V2.0
+120 REM TI-99/4A EXTENDED BASIC
+130 REM ==============================
+
+140 CALL CLEAR
+150 PRINT "=============================="
+160 PRINT "       LED RECHNER V2.0"
+170 PRINT "=============================="
+180 PRINT
+190 PRINT "1 - EINZELNE LED"
+200 PRINT "2 - LED REIHENSCHALTUNG"
+210 PRINT "3 - LED PARALLELSCHALTUNG"
+220 PRINT "4 - WIDERSTAND FARBCODE"
+230 PRINT "5 - PROGRAMM BEENDEN"
+240 PRINT
+250 INPUT "IHRE AUSWAHL: ":M
+...
+```
+
+## Grundlegende Funktionsweise
+Diese Tool wurde erstellt um die Grundlagen zu schaffen, alte TI-99/4A-BASIC-Listings in WAV-Dateien zu konvertieren. Es tokenisiert BASIC-Listings und erzeugt daraus ein Kassetten-Audiosignal, das auf einem echten TI-99/4A abgespielt werden kann.
+Über die Anweisungen `OLD CS1` kann das Listing wieder in den Speicher geladen werden. Die erzeugten WAV-Dateien können auch mit einem Emulator abgespielt werden.
+Umgekehrt können WAV-Dateien, die das TI-Kassettenformat enthalten, wieder in BASIC-Listings oder tokenisierte Programme zurückkonvertiert werden.
 
 ## Beispiele
 
