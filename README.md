@@ -1,71 +1,48 @@
-# TI99Cassette (.NET 10)
+# TI99Cassette (.NET 11)
 
 Konvertiert Listings oder tokenisierte TI-99/4A-BASIC-Programme in WAV-Kassettenaudio.
 
 ## Anforderungen
 
-- .NET 10 SDK
-- Python 3.8+
-- xdt99 (`xbas99.py` und `xdm99.py`) im PATH oder als Pfad übergeben
+- .NET 11
 
-xdt99: https://github.com/endlos99/xdt99  
-Dokumentation: https://endlos99.github.io/xdt99/
-
-## Build
-
-```bash
-dotnet build
-```
 
 ## Beispiele
 
 Listing tokenisieren und als WAV ausgeben:
 
 ```bash
-dotnet run --project src/Ti99Cassette -- HELLO.bas HELLO.wav --dialect basic
+Cli.RunAsync(new string[] { "bas2wav", @"c:\_Downloads\TI99Cassette\VorwiderstandsRechner.bas", "c:\\_Downloads\\TI99Cassette\\VorwiderstandsRechnerOut.wav", "dialect extended" });
 ```
 
-Extended-BASIC-Listing:
+BASIC-Listing:
 
 ```bash
-dotnet run --project src/Ti99Cassette -- GAME.xb GAME.wav --dialect extended
+Cli.RunAsync(new string[] { "wav2bas", @"d:\TI99 Entwicklung\WAV-Dateien\Source.wav", @"d:\TI99 Entwicklung\WAV-Dateien\SourceOut.xbas"});
 ```
 
-Bereits tokenisierte Programmdatei:
+WAV-Datei prüfen, ohne eine Ausgabedatei zu erzeugen:
 
 ```bash
-dotnet run --project src/Ti99Cassette -- GAME.prg GAME.wav
+Cli.RunAsync(new string[] { "checkwav", @"d:\TI99 Entwicklung\WAV-Dateien\Source.wav" });
 ```
 
-TIFILES-Datei:
+`checkwav` analysiert zuerst den WAV-Container und die Audioeigenschaften (Format,
+Abtastrate, Kanäle, Bit-Tiefe, Dauer, Signalpegel und Clipping). Anschließend
+versucht es, das TI-Kassettensignal vollständig zu dekodieren und die Prüfsummen
+der doppelten 64-Byte-Datensätze zu kontrollieren. Bei beschädigten, aber noch
+rekonstruierbaren redundanten Kopien wird eine Warnung ausgegeben.
 
-```bash
-dotnet run --project src/Ti99Cassette -- GAME.tfi GAME.wav
-```
-
-WAV-Datei zurück in eine tokenisierte Programmdatei dekodieren:
-
-```bash
-dotnet run --project src/Ti99Cassette -- decode GAME.wav GAME.prg
-```
-
-Wenn die Tools nicht im PATH liegen:
-
-```bash
-dotnet run --project src/Ti99Cassette -- HELLO.bas HELLO.wav \
-  --python python3 \
-  --xbas99 /opt/xdt99/xbas99.py \
-  --xdm99 /opt/xdt99/xdm99.py
-```
 
 ## Technischer Ablauf
 
-- `.bas`, `.txt`, `.xb`: `xbas99 -c` erzeugt das tokenisierte `.prg`.
+- `.bas`, `.txt`, `.xb`: `TiBasicProgramCodec` erzeugt das tokenisierte `.prg` direkt in C#.
 - `.prg`: wird als tokenisiertes Programm direkt verarbeitet.
 - `.tfi`: `xdm99 -F` entfernt den TIFILES-Container und extrahiert die Programmdatei.
 - Anschließend werden 64-Byte-Datenblöcke mit Synchronisationsbytes, doppelter Übertragung und 8-Bit-Prüfsumme codiert.
 - Die biphasische Modulation wird als 44,1-kHz-, 16-Bit-, Mono-PCM-WAV geschrieben.
 - `decode` liest WAV-Dateien (PCM 8/16/24/32 Bit oder IEEE Float 32/64 Bit), wertet den ersten Kanal aus, erkennt die Bitzellzeit, prüft die doppelt gespeicherten 64-Byte-Datensätze und schreibt die dekodierten Daten als `.prg`.
+
 
 ## Hinweise / Grenzen
 
@@ -84,10 +61,6 @@ Die WAV-Modulationsroutine wurde eigenständig in C# anhand des beschriebenen Pr
 ## WAV-Decoder
 
 Eine erste native Decoder-Stufe ist enthalten:
-
-```bash
-dotnet run --project src/Ti99Cassette -- decode HELLO.wav HELLO.prg
-```
 
 Der Decoder liest PCM- und IEEE-Float-WAV-Dateien, mischt Mehrkanal-Audio auf Mono, erkennt Signalflanken, rekonstruiert Bits und prüft die doppelten 64-Byte-Datensätze samt Prüfsumme. Die WAV-Datei muss eine Aufnahme des hier implementierten TI-Kassettenformats sein.
 

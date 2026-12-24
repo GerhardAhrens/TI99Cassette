@@ -1,3 +1,6 @@
 <Solution>
+  <Folder Name="/_Doc/">
+    <File Path="README.md" />
+  </Folder>
   <Project Path="src/Ti99Cassette/Ti99Cassette.csproj" />
 </Solution>
