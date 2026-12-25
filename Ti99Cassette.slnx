@@ -1,6 +1,8 @@
 <Solution>
   <Folder Name="/_Doc/">
     <File Path="README.md" />
+    <File Path="TI99-4a-Setting.png" />
+    <File Path="TI99_screen.png" />
   </Folder>
   <Project Path="src/Ti99Cassette/Ti99Cassette.csproj" />
 </Solution>

@@ -1,12 +1,28 @@
 # TI99Cassette (.NET 11)
 
-Konvertiert Listings oder tokenisierte TI-99/4A-BASIC-Programme in WAV-Kassettenaudio.
+![NET](https://img.shields.io/badge/NET-11-green.svg)
+![License](https://img.shields.io/badge/License-MIT-blue.svg)
+![VS2026](https://img.shields.io/badge/Visual%20Studio-2026-white.svg)
+![Version](https://img.shields.io/badge/Version-1.0.2026.0-yellow.svg)
+
+
+# Projekt
+Konvertiert Listings und/oder tokenisierte TI-99/4A-BASIC-Programme in WAV-Kassettenaudio.
 
 ## Anforderungen
 
 - .NET 11, C#
 
+## TI 99/4A Setting
+
+<img src="TI99_screen.png" style="width:650px;"/>
+
+Heute ist es möglich, an einem TI-99/4A auch ein moderenen TFT-Bildschirm zu betreiben. Die Bildschirmauflösung beträgt 256x192 Pixel, die Farbtiefe 16 Farben. Hierzu wird eine RCA-HDMI Adapter verwendet.
+
+<img src="TI99-4a-Setting.png" style="width:650px;"/>
+
 ## Beispielsource TI-Basic
+
 ```basic
 100 REM ==============================
 110 REM LED RECHNER V2.0
@@ -27,6 +43,7 @@ Konvertiert Listings oder tokenisierte TI-99/4A-BASIC-Programme in WAV-Kassetten
 250 INPUT "IHRE AUSWAHL: ":M
 ...
 ```
+
 
 ## Grundlegende Funktionsweise
 Diese Tool wurde erstellt um die Grundlagen zu schaffen, alte TI-99/4A-BASIC-Listings in WAV-Dateien zu konvertieren. Es tokenisiert BASIC-Listings und erzeugt daraus ein Kassetten-Audiosignal, das auf einem echten TI-99/4A abgespielt werden kann.
